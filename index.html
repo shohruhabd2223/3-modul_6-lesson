@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDP Junior - 6-dars: Media bilan ishlash</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #ffffff; overflow: hidden; }
+        .font-mono { font-family: 'Fira Code', monospace; }
+        .text-pdp-cyan { color: #00D1D1; }
+        .bg-pdp-cyan { background-color: #00D1D1; }
+        .text-pdp-dark { color: #0F172A; }
+        .bg-pdp-dark { background-color: #0F172A; }
+
+        .slider-window { width: 100%; height: calc(100vh - 80px); position: relative; overflow: hidden; }
+        .slides-wrapper { display: flex; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .slide { min-width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; box-sizing: border-box; text-align: center; overflow-y: auto; }
+
+        /* Branding Logo Fixed */
+        .pdp-logo-fixed { position: fixed; top: 15px; left: 24px; z-index: 100; display: flex; align-items: center; gap: 12px; pointer-events: none; }
+        .pdp-logo-circle { width: 45px; height: 45px; background: #00D1D1; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .pdp-logo-icon { width: 28px; height: 14px; background: #0F172A; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 2px; }
+        .pdp-logo-text { display: flex; flex-direction: column; line-height: 0.9; }
+
+        /* Telegram Mockups */
+        .tg-frame { background: #17212b; border-radius: 20px; border: 8px solid #242f3d; width: 280px; position: relative; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3); font-family: sans-serif; }
+        .tg-header { background: #242f3d; padding: 10px; display: flex; align-items: center; gap: 8px; color: white; font-size: 12px; font-weight: bold; z-index: 10; }
+        .tg-body { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 10px; background-color: #0e1621; overflow-y: auto; position: relative; }
+        .msg { background: #182533; color: white; padding: 8px 12px; border-radius: 14px; border-bottom-left-radius: 4px; max-width: 85%; font-size: 12px; align-self: flex-start; line-height: 1.4; position: relative; word-break: break-word; }
+        .msg-out { background: #2b5278; align-self: flex-end; border-radius: 14px; border-bottom-right-radius: 4px; }
+
+        /* Telegram Keyboards */
+        .tg-kb-default { background: #17212b; padding: 8px; display: grid; gap: 6px; border-top: 1px solid #242f3d; transition: all 0.3s;}
+        .tg-btn-default { background: #242f3d; color: white; padding: 10px; border-radius: 6px; text-align: center; font-size: 12px; font-weight: 500; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00D1D1; }
+    </style>
+</head>
+<body class="flex flex-col h-screen">
+
+    <div class="pdp-logo-fixed">
+        <div class="pdp-logo-circle"><div class="pdp-logo-icon"><span class="text-[8px] text-[#00D1D1] font-bold mt-[-2px] ml-[-1px]">&gt;_</span></div></div>
+        <div class="pdp-logo-text"><span class="text-pdp-dark font-black text-xl tracking-tighter">PDP</span><span class="text-pdp-cyan font-bold text-sm tracking-tight">Junior</span></div>
+    </div>
+
+    <header class="h-[80px] w-full flex items-center justify-end px-6 md:px-12 bg-white z-50 shrink-0 border-b border-gray-100">
+        <div class="flex gap-4 items-center">
+            <button onclick="prevSlide()" class="w-10 h-10 rounded-full border border-gray-200 text-gray-400 hover:border-pdp-cyan hover:text-pdp-cyan flex items-center justify-center transition-all"><i class="fas fa-chevron-left"></i></button>
+            <span id="slide-counter" class="text-sm font-bold text-gray-400 min-w-[70px] text-center">1 / 9</span>
+            <button onclick="nextSlide()" class="w-10 h-10 rounded-full bg-pdp-cyan text-white shadow-lg flex items-center justify-center transition-all active:scale-90"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </header>
+
+    <main class="slider-window" id="touchArea">
+        <div class="slides-wrapper" id="slidesWrapper">
+
+            <!-- Slide 1: Title -->
+            <div class="slide bg-slate-50">
+                <span class="px-4 py-1 bg-cyan-100 text-pdp-cyan rounded-full text-xs font-bold border border-cyan-200 uppercase tracking-widest mb-4">Dars 6</span>
+                <div class="flex gap-4 mb-6">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-lg text-blue-500 text-3xl"><i class="fas fa-image"></i></div>
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-lg text-red-500 text-3xl"><i class="fas fa-video"></i></div>
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-lg text-green-500 text-3xl"><i class="fas fa-microphone"></i></div>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black text-pdp-dark leading-tight">Media bilan ishlash</h1>
+                <p class="mt-4 text-xl text-gray-500 font-medium max-w-2xl">Telegram bot orqali rasm, video, audio, manzil va kontakt yuborishni o'rganamiz.</p>
+            </div>
+
+            <!-- Slide 2: on_startup -->
+            <div class="slide">
+                <h2 class="text-3xl font-bold text-pdp-dark mb-4 mt-8">Bot ishga tushganda xabar berish</h2>
+                <p class="text-gray-500 mb-8 font-medium max-w-3xl">Bot kompyuteringizda ishga tushgan zahoti ma'lum bir ID ga (masalan sizning profilingizga) xabar yuborishi vizual ko'rinishi.</p>
+
+                <div class="tg-frame border-slate-700 h-[460px] scale-[0.9] md:scale-100 origin-center mx-auto">
+                    <div class="tg-header"><div class="pdp-badge">JUNIOR</div><span class="ml-2">My Bot</span></div>
+                    <div class="tg-body justify-end pb-4">
+                        <div class="w-full text-center text-gray-500 text-[10px] mb-2 font-bold">Today</div>
+                        <div class="msg animate-pulse border border-pdp-cyan/50 shadow-[0_0_10px_rgba(0,209,209,0.2)]">Bot ishga tushdi 🚀</div>
+                    </div>
+                    <div class="bg-[#17212b] p-3 text-center text-gray-500 text-xs border-t border-slate-700">Xabar yozish...</div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Combined Media -->
+            <div class="slide bg-slate-900 text-white">
+                <h2 class="text-3xl font-bold mb-4 text-pdp-cyan mt-16">Media turlari bilan ishlash</h2>
+                <p class="text-gray-400 mb-6 font-medium max-w-4xl">Telegram bot orqali rasm, video, hujjat va ovozli xabarlarni jo'natish natijasi:</p>
+
+                <div class="flex flex-col md:flex-row gap-6 items-center justify-center w-full max-w-6xl">
+
+                    <!-- Phone 1: Photo -->
+                    <div class="tg-frame border-slate-700 h-[360px] w-[260px] shrink-0 scale-[0.9] md:scale-100 origin-center shadow-2xl">
+                        <div class="tg-header"><div class="pdp-badge">JUNIOR</div><span class="ml-2">Photo Bot</span></div>
+                        <div class="tg-body justify-start pb-4">
+                            <div class="bg-[#182533] p-1 pb-2 rounded-xl max-w-[90%] align-self-start relative">
+                                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=300" class="w-full h-24 object-cover rounded-lg mb-1" alt="Mushukcha">
+                                <p class="text-[11px] px-1 text-white">Bu mening mushugim 🐈</p>
+                            </div>
+                        </div>
+                        <div class="bg-[#17212b] p-3 text-center text-gray-500 text-xs border-t border-slate-700">Xabar yozish...</div>
+                    </div>
+
+                    <!-- Phone 2: Video -->
+                    <div class="tg-frame border-slate-700 h-[360px] w-[260px] shrink-0 scale-[0.9] md:scale-100 origin-center shadow-2xl">
+                        <div class="tg-header"><div class="pdp-badge">JUNIOR</div><span class="ml-2">Video Bot</span></div>
+                        <div class="tg-body justify-start pb-4">
+                            <div class="bg-[#182533] p-1 pb-2 rounded-xl max-w-[90%] align-self-start relative">
+                                <div class="w-full h-24 bg-gray-800 rounded-lg mb-1 flex items-center justify-center relative overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=300" class="w-full h-full object-cover opacity-50" alt="Video cover">
+                                    <div class="absolute w-10 h-10 bg-black/60 rounded-full flex items-center justify-center text-white text-sm backdrop-blur-sm"><i class="fas fa-play ml-0.5"></i></div>
+                                </div>
+                                <p class="text-[11px] px-1 text-white">Qiziqarli video 🎬</p>
+                            </div>
+                        </div>
+                        <div class="bg-[#17212b] p-3 text-center text-gray-500 text-xs border-t border-slate-700">Xabar yozish...</div>
+                    </div>
+
+                    <!-- Phone 3: Document & Voice -->
+                    <div class="tg-frame border-slate-700 h-[360px] w-[260px] shrink-0 scale-[0.9] md:scale-100 origin-center shadow-2xl">
+                        <div class="tg-header"><div class="pdp-badge">JUNIOR</div><span class="ml-2">File Bot</span></div>
+                        <div class="tg-body justify-start pb-4 space-y-3">
+                            <div class="bg-[#182533] p-2 rounded-xl max-w-[90%] flex items-center gap-3 mt-2">
+                                <div class="w-10 h-10 bg-blue-500/20 text-blue-400 rounded-lg flex items-center justify-center text-xl"><i class="fas fa-file-pdf"></i></div>
+                                <div>
+                                    <p class="text-[11px] font-bold text-white">ID_kart.pdf</p>
+                                    <p class="text-[9px] text-gray-400">1.2 MB</p>
+                                </div>
+                            </div>
+                            <div class="bg-[#182533] p-2 rounded-xl max-w-[80%] flex items-center gap-2">
+                                <div class="text-pdp-cyan text-sm"><i class="fas fa-play"></i></div>
+                                <div class="h-1.5 flex-1 bg-gray-600 rounded-full overflow-hidden flex items-center"><div class="h-full w-1/3 bg-pdp-cyan"></div></div>
+                                <span class="text-[9px] text-gray-400">0:12</span>
+                            </div>
+                        </div>
+                        <div class="bg-[#17212b] p-3 text-center text-gray-500 text-xs border-t border-slate-700">Xabar yozish...</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Slide 4: Mustaqil ish 1 -->
+            <div class="slide bg-yellow-50/50">
+                <span class="px-4 py-1 bg-yellow-100 text-yellow-600 rounded-full text-xs font-bold border border-yellow-200 uppercase tracking-widest mb-4 mt-10">Topshiriq</span>
+                <h2 class="text-4xl font-black text-pdp-dark mb-4">Mustaqil ish: Media jo'natish</h2>
+
+                <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-gray-100 max-w-3xl w-full text-left mt-6">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-500 rounded-xl flex items-center justify-center text-xl shrink-0"><i class="fas fa-download"></i></div>
+                        <div>
+                            <h3 class="font-bold text-lg text-pdp-dark">1-qadam: Yuklab olish</h3>
+                            <p class="text-gray-500 text-sm mt-1">Internetdan bitta ixtiyoriy <b>rasm (jpg/png)</b> va bitta <b>video (mp4)</b> topib, kompyuteringizga (loyihangiz papkasiga) yuklab oling.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-green-100 text-green-500 rounded-xl flex items-center justify-center text-xl shrink-0"><i class="fas fa-code"></i></div>
+                        <div>
+                            <h3 class="font-bold text-lg text-pdp-dark">2-qadam: Kod yozish</h3>
+                            <p class="text-gray-500 text-sm mt-1">Botga <code class="bg-gray-100 px-1 rounded">/rasm</code> yozganda boyagi rasmni, <code class="bg-gray-100 px-1 rounded">/video</code> yozganda esa videoni (caption bilan) qaytaradigan handler yozing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Kontakt va Manzil -->
+            <div class="slide">
+                <h2 class="text-3xl font-bold text-pdp-dark mb-4 mt-8">Kontakt va Manzil bilan ishlash</h2>
+                <p class="text-gray-500 mb-8 font-medium max-w-3xl">Bot sizga manzil yuborishi yoki aksincha sizdan manzil va kontaktingizni so'rab olishi mumkin.</p>
+
+                <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-center justify-center w-full max-w-5xl">
+                    <!-- Mockup 1: Bot sends -->
+                    <div class="flex flex-col items-center">
+                        <div class="tg-frame border-slate-700 h-[420px] w-[260px] scale-[0.9] md:scale-100 origin-center shadow-lg">
+                            <div class="tg-header"><div class="pdp-badge">JUNIOR</div><span class="ml-2">My Bot</span></div>
+                            <div class="tg-body justify-end pb-4 space-y-3">
+                                <div class="w-full text-center text-gray-500 text-[10px] mb-2 font-bold">Bot jo'natganda:</div>
+                                <!-- Contact -->
+                                <div class="bg-[#182533] p-3 rounded-xl max-w-[90%] w-full">
+                                    <div class="flex items-center gap-3 border-b border-gray-700 pb-2 mb-2">
+                                        <div class="w-10 h-10 bg-gradient-to-tr from-blue-500 to-cyan-400 rounded-full flex items-center justify-center text-white font-bold">PA</div>
+                                        <div>
+                                            <p class="text-[12px] font-bold text-white">PDP Academy</p>
+                                            <p class="text-[10px] text-gray-400">+998 90 123 45 67</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-[10px] text-[#58a6f0] font-bold text-center">View Contact</div>
+                                </div>
+                                <!-- Location -->
+                                <div class="bg-[#182533] p-1 rounded-xl max-w-[90%] w-full">
+                                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=300" class="w-full h-24 object-cover rounded-lg" alt="Map">
+                                    <div class="p-2">
+                                        <p class="text-[11px] font-bold text-white">Location</p>
+                                        <p class="text-[9px] text-gray-400">41.321425, 69.224922</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-3xl text-gray-300 hidden md:block font-bold">VA</div>
+
+                    <!-- Mockup 2: Request buttons -->
+                    <div class="flex flex-col items-center">
+                        <div class="tg-frame border-slate-700 h-[420px] w-[260px] scale-[0.9] md:scale-100 origin-center shadow-lg">
+                            <div class="tg-header"><div class="pdp-badge">JUNIOR</div><span class="ml-2">My Bot</span></div>
+                            <div class="tg-body justify-end pb-2">
+                                <div class="w-full text-center text-gray-500 text-[10px] mb-2 font-bold">Foydalanuvchidan so'rash:</div>
+                                <div class="msg">Iltimos, telefon raqamingiz yoki manzilingizni yuboring:</div>
+                            </div>
+                            <!-- Keyboards with request true -->
+                            <div class="tg-kb-default" style="padding: 6px; gap: 4px; border-top: none;">
+                                <div class="grid grid-cols-1 gap-2">
+                                    <div class="tg-btn-default bg-[#2b5278] flex justify-center items-center gap-2">
+                                        <i class="fas fa-phone-alt"></i> Raqamni yuborish
+                                    </div>
+                                    <div class="tg-btn-default bg-green-600/20 text-green-400 flex justify-center items-center gap-2 border border-green-600/30">
+                                        <i class="fas fa-map-marker-alt"></i> Manzilni yuborish
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Mustaqil ish 2 -->
+            <div class="slide bg-yellow-50/50">
+                <span class="px-4 py-1 bg-yellow-100 text-yellow-600 rounded-full text-xs font-bold border border-yellow-200 uppercase tracking-widest mb-4 mt-10">Topshiriq</span>
+                <h2 class="text-4xl font-black text-pdp-dark mb-4">Mustaqil ish: Shaxsiy ma'lumotlar</h2>
+
+                <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-gray-100 max-w-3xl w-full text-left mt-6">
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-purple-100 text-purple-500 rounded-full flex items-center justify-center text-lg shrink-0 mt-1"><i class="fas fa-music"></i></div>
+                            <div>
+                                <h3 class="font-bold text-pdp-dark">1. Sevimli musiqa</h3>
+                                <p class="text-gray-500 text-sm mt-1">Internetdan o'zingiz yoqtirgan birorta musiqani (mp3 formatda) yuklab oling va botga qo'shib, <code class="bg-gray-100 px-1">/audio</code> deb yozganda yuboradigan qiling.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center text-lg shrink-0 mt-1"><i class="fas fa-address-card"></i></div>
+                            <div>
+                                <h3 class="font-bold text-pdp-dark">2. O'z ma'lumotlaringiz</h3>
+                                <p class="text-gray-500 text-sm mt-1"><code class="bg-gray-100 px-1">/me</code> buyrug'i berilganda, bot <b>sizning</b> haqiqiy telefon raqamingizni (contact) va uyingizning taxminiy lokatsiyasini xaritada yuborsin.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 7: Tarjimon bot -->
+            <div class="slide bg-slate-900 text-white">
+                <h2 class="text-3xl font-bold text-pdp-cyan mb-4 mt-8">Tarjimon Bot (Google Translate API)</h2>
+                <p class="text-gray-400 mb-8 font-medium max-w-3xl">Matnlarni avtomatik tarjima qilish uchun loyihangizga quyidagi kutubxonani o'rnatish kerak:</p>
+
+                <div class="bg-black/50 border border-slate-700 rounded-xl p-4 mb-14 flex items-center justify-between w-full max-w-md mx-auto shadow-[0_0_15px_rgba(0,209,209,0.2)]">
+                    <div class="font-mono text-pdp-cyan text-base md:text-lg">
+                        <i class="fas fa-terminal text-gray-500 mr-2"></i> pip install googletrans==3.1.0a0
+                    </div>
+                    <button onclick="copyText('pip install googletrans==3.1.0a0', this)" class="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-all active:scale-95" title="Nusxa olish">
+                        <i class="fas fa-copy text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Visual Animation instead of code -->
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10 w-full max-w-4xl">
+
+                    <!-- Source Language -->
+                    <div class="bg-blue-500/10 border border-blue-500/30 rounded-2xl p-6 w-48 md:w-64 text-center relative overflow-hidden shadow-lg">
+                        <div class="absolute -right-6 -top-6 w-20 h-20 bg-blue-500/20 rounded-full blur-2xl"></div>
+                        <p class="text-[10px] text-blue-400 font-bold uppercase tracking-wider mb-2">O'zbek tili (uz)</p>
+                        <div class="text-3xl md:text-4xl font-black text-white">"Salom!"</div>
+                    </div>
+
+                    <!-- Translator Animation -->
+                    <div class="flex flex-col items-center justify-center text-pdp-cyan">
+                        <i class="fas fa-language text-5xl md:text-6xl animate-bounce mb-3"></i>
+                        <div class="flex gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-pdp-cyan animate-pulse" style="animation-delay: 0s"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-pdp-cyan animate-pulse" style="animation-delay: 0.2s"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-pdp-cyan animate-pulse" style="animation-delay: 0.4s"></span>
+                        </div>
+                    </div>
+
+                    <!-- Target Language -->
+                    <div class="bg-green-500/10 border border-green-500/30 rounded-2xl p-6 w-48 md:w-64 text-center relative overflow-hidden shadow-lg">
+                        <div class="absolute -left-6 -bottom-6 w-20 h-20 bg-green-500/20 rounded-full blur-2xl"></div>
+                        <p class="text-[10px] text-green-400 font-bold uppercase tracking-wider mb-2">Ingliz tili (en)</p>
+                        <div class="text-3xl md:text-4xl font-black text-white">"Hello!"</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Slide 8: Homework -->
+            <div class="slide bg-slate-50">
+                <div class="max-w-4xl w-full bg-white p-10 md:p-14 rounded-[3rem] shadow-2xl border-t-8 border-pdp-cyan text-left relative mt-6">
+                    <h2 class="text-4xl font-black text-pdp-dark mb-2 uppercase tracking-tighter">🏠 Homework</h2>
+                    <p class="text-pdp-cyan font-bold text-xl mb-8">Tarjimon botini yaratamiz!</p>
+
+                    <div class="flex flex-col md:flex-row gap-10 items-center">
+                        <div class="space-y-4 flex-1">
+                            <h4 class="font-bold text-pdp-dark text-lg border-b border-gray-200 pb-2">Texnik topshiriq:</h4>
+                            <ul class="list-disc list-inside space-y-3 text-gray-600 text-sm">
+                                <li>Botga istalgan o'zbekcha matn yozilganda, uni ushlab oling (Message handler).</li>
+                                <li><code class="text-pdp-cyan font-bold">googletrans</code> yordamida uni Ingliz tiliga (en) tarjima qiling.</li>
+                                <li>Tarjima qilingan tayyor matnni foydalanuvchiga xabar qilib qaytaring.</li>
+                            </ul>
+                        </div>
+
+                        <div class="tg-frame border-slate-700 h-[300px] shrink-0">
+                            <div class="tg-header"><div class="pdp-badge">JUNIOR</div><span class="ml-2">Tarjimon Bot</span></div>
+                            <div class="tg-body justify-end pb-4">
+                                <div class="msg msg-out">Salom</div>
+                                <div class="msg">Hello</div>
+
+                                <div class="msg msg-out mt-2">Qalaysiz</div>
+                                <div class="msg">How are you?</div>
+
+                                <div class="msg msg-out mt-2" style="max-width: 90%;">Siz PDP Juniorda o'qiysizmi?</div>
+                                <div class="msg">Are you studying at PDP Junior?</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Final -->
+            <div class="slide">
+                <div class="w-32 h-32 bg-pdp-cyan rounded-full flex items-center justify-center mb-8 shadow-2xl">
+                    <i class="fas fa-check-double text-5xl text-white"></i>
+                </div>
+                <h1 class="text-5xl md:text-6xl font-black text-pdp-dark mb-4">Mavzu shulardan iborat edi.</h1>
+                <p class="text-2xl text-gray-400 max-w-lg mb-12 font-medium">Savollaringiz bormi?</p>
+                <button onclick="currentSlide=0; update()" class="bg-pdp-dark text-white px-10 py-4 rounded-full font-bold uppercase tracking-widest hover:bg-slate-800 transition-all flex items-center gap-3">
+                    <i class="fas fa-redo"></i> Boshiga qaytish
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        let currentSlide = 0;
+        const wrapper = document.getElementById('slidesWrapper');
+        const counter = document.getElementById('slide-counter');
+        const total = document.querySelectorAll('.slide').length;
+
+        function update() {
+            wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            counter.innerText = `${currentSlide + 1} / ${total}`;
+        }
+
+        function nextSlide() { if(currentSlide < total - 1) { currentSlide++; update(); } }
+        function prevSlide() { if(currentSlide > 0) { currentSlide--; update(); } }
+
+        function copyText(text, btn) {
+            const t = document.createElement('textarea');
+            t.value = text;
+            document.body.appendChild(t);
+            t.select();
+            document.execCommand('copy');
+            document.body.removeChild(t);
+
+            const icon = btn.querySelector('i');
+            icon.className = 'fas fa-check text-green-500 text-xl';
+            setTimeout(() => { icon.className = 'fas fa-copy text-xl'; }, 2000);
+        }
+
+        // Keyboard Controls
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if(e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Touch swipe mechanics for mobile
+        let touchStartX = 0;
+        const touchArea = document.getElementById('touchArea');
+        touchArea.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+        touchArea.addEventListener('touchend', e => {
+            let touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) nextSlide();
+            if (touchEndX - touchStartX > 50) prevSlide();
+        });
+
+        // Initialize counter
+        update();
+    </script>
+</body>
+</html>
